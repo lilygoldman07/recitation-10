@@ -41,8 +41,18 @@ def edge_contract_seq(vertices, edges):
     # set of super vertices
     new_vertices = set()
     for e in edges:
-        ### TODO: complete
-        pass
+        if e[0] not in selected_vertices and e[1] not in selected_vertices:
+            selected_vertices.add(e[0])
+            selected_vertices.add(e[1])
+            # e[1] becomes the super vertex
+            vertex_map[e[0]] = e[1]
+            vertex_map[e[1]] = e[1]
+            new_vertices.add(e[1])
+    # vertices not in any selected edge are their own super vertex
+    for v in vertices:
+        if v not in selected_vertices:
+            vertex_map[v] = v
+            new_vertices.add(v)
     return new_vertices, vertex_map
 
 def edge_contract_seq_sizes(vertices, edges, sizes):
@@ -58,8 +68,18 @@ def edge_contract_seq_sizes(vertices, edges, sizes):
     vertex_map = {}
     new_vertices = set()
     for e in edges:
-        ### TODO: complete
-        pass
+        if e[0] not in selected_vertices and e[1] not in selected_vertices:
+            selected_vertices.add(e[0])
+            selected_vertices.add(e[1])
+            vertex_map[e[0]] = e[1]
+            vertex_map[e[1]] = e[1]
+            new_vertices.add(e[1])
+            # the super vertex now also holds e[0]'s vertices
+            sizes[e[1]] += sizes[e[0]]
+    for v in vertices:
+        if v not in selected_vertices:
+            vertex_map[v] = v
+            new_vertices.add(v)
         
     return new_vertices, vertex_map, sizes
 
